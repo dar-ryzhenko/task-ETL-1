@@ -243,3 +243,17 @@ print(agg_by_city)
 count_by_city = df.groupby('city').size().reset_index(name='count')
 
 print(count_by_city)
+
+
+# 7. Експорт фінального набору даних
+
+final_frame = [
+    'first_name', 'last_name', 'full_name', 'company_name', 'address', 'city', 'country', 'postal', 'phone1', 'phone2', 'email', 'web', 'domain', 'email_type', 'is_gmail', 'city_length'
+]
+
+final_colomns = [c for c in final_frame if c in df.columns]
+df_final = df[final_colomns].copy()
+df_final.to_csv('uk-500.csv', index= False, encoding='utf-8')
+df_final.to_excel('uk-500.xlsx', index=False)
+
+print('Збережено в форматі csv та Excel')
